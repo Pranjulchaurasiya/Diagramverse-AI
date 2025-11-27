@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiagramVerse AI - Research-grade diagrams in seconds</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">DiagramVerse AI</div>
+            <div class="nav-links">
+                <span id="credits-display" class="credits-badge">Credits: 0</span>
+                <button id="buy-credits-btn" class="btn btn-primary">Buy Credits</button>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Generate Research-Grade Diagrams</h1>
+            <p>Transform your ideas into professional diagrams using AI</p>
+        </section>
+
+        <section class="generator">
+            <div class="input-section">
+                <textarea id="prompt-input" placeholder="Describe your diagram... (e.g., 'Create a flowchart for user authentication process')" rows="4"></textarea>
+                <div class="controls">
+                    <select id="orientation-select">
+                        <option value="TB">Top to Bottom</option>
+                        <option value="LR">Left to Right</option>
+                        <option value="BT">Bottom to Top</option>
+                        <option value="RL">Right to Left</option>
+                    </select>
+                    <button id="generate-btn" class="btn btn-primary">Generate Diagram</button>
+                </div>
+            </div>
+
+            <div id="diagram-output" class="diagram-output hidden">
+                <div class="diagram-header">
+                    <h3>Your Diagram</h3>
+                    <div class="export-buttons">
+                        <button id="export-png" class="btn btn-small">PNG</button>
+                        <button id="export-svg" class="btn btn-small">SVG</button>
+                        <button id="export-json" class="btn btn-small">JSON</button>
+                    </div>
+                </div>
+                <div id="mermaid-container" class="mermaid-container"></div>
+            </div>
+        </section>
+
+        <section id="history-section" class="history hidden">
+            <h2>Recent Diagrams</h2>
+            <div id="history-list"></div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="auth-title">Login</h2>
+            <form id="auth-form">
+                <input type="text" id="name-input" placeholder="Full Name" class="hidden">
+                <input type="email" id="email-input" placeholder="Email" required>
+                <input type="tel" id="phone-input" placeholder="Phone" class="hidden">
+                <input type="password" id="password-input" placeholder="Password" required>
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+            <p class="toggle-auth">
+                <span id="toggle-text">Don't have an account?</span>
+                <a href="#" id="toggle-link">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Buy Credits</h2>
+            <div class="credit-packs">
+                <div class="pack" data-pack="pack_20">
+                    <h3>20 Credits</h3>
+                    <p class="price">₹199</p>
+                    <button class="btn btn-primary">Buy Now</button>
+                </div>
+                <div class="pack" data-pack="pack_75">
+                    <h3>75 Credits</h3>
+                    <p class="price">₹599</p>
+                    <button class="btn btn-primary">Buy Now</button>
+                </div>
+                <div class="pack" data-pack="pack_200">
+                    <h3>200 Credits</h3>
+                    <p class="price">₹1,299</p>
+                    <button class="btn btn-primary">Buy Now</button>
+                </div>
+                <div class="pack featured" data-pack="unlimited">
+                    <h3>Unlimited</h3>
+                    <p class="price">₹2,999/month</p>
+                    <button class="btn btn-primary">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
